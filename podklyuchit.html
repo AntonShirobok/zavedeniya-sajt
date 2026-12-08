@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как подключить бар</title>
+<style>
+  :root { --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #6b7280; --accent: #2f6fed; --ok: #16794c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  main { max-width: 620px; margin: 0 auto; padding: 32px 18px 56px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 26px; }
+  .step { background: var(--card); border-radius: 14px; padding: 18px 20px 18px 64px; margin-bottom: 14px;
+          box-shadow: 0 1px 3px rgba(0,0,0,.06); position: relative; }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; left: 18px; top: 18px; width: 32px; height: 32px;
+          border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .steps { counter-reset: s; }
+  .step h2 { font-size: 18px; margin: 3px 0 6px; }
+  .step p { margin: 6px 0; } .step ul { margin: 6px 0; padding-left: 20px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  a { color: var(--accent); }
+  .btn { display: inline-block; margin-top: 8px; padding: 11px 18px; border-radius: 10px; background: var(--accent); color: #fff;
+         text-decoration: none; font-weight: 600; }
+  .note { background: #eef6f1; border-radius: 14px; padding: 16px 20px; margin-top: 22px; }
+  .note h3 { margin: 0 0 6px; font-size: 16px; color: var(--ok); }
+  code { background: #eef1f5; padding: 1px 6px; border-radius: 6px; }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div style="background:#fff4d6;color:#7a5200;text-align:center;font:600 14px/1.4 -apple-system,'Segoe UI',Roboto,sans-serif;padding:8px 12px">Тестовая версия сайта — тексты и контакты ещё не окончательные</div>
+<main>
+  <h1>Как подключить бар</h1>
+  <p class="lead">Бот и приложение для команды: смены, часы, чаевые, меню, техкарты. Подключение — минут десять.
+    Нужны Telegram и аккаунт Google.</p>
+
+  <div class="steps">
+    <div class="step">
+      <h2>Создай бота в Telegram</h2>
+      <p>Открой <a href="https://t.me/BotFather" target="_blank">@BotFather</a> → команда <code>/newbot</code>.</p>
+      <ul>
+        <li>Название — как угодно, например «Бар Лаборатория».</li>
+        <li>Имя бота — латиницей, на конце <code>bot</code>, например <code>lab_bar_bot</code>.</li>
+      </ul>
+      <p>BotFather пришлёт <b>токен</b> — длинную строку вида <code>123456789:AAE…</code>. Скопируй её целиком.</p>
+      <p class="muted">Токен — как пароль от бота: никому, кроме нас, не отправляй и не показывай на скриншотах.</p>
+    </div>
+
+    <div class="step">
+      <h2>Заполни форму «Подключить бар»</h2>
+      <p>Войди своим аккаунтом Google, впиши название бара и токен, нажми <b>«Подготовить»</b>.</p>
+      <a class="btn" href="https://script.google.com/macros/s/AKfycbxxKUcmzrovfa4clDkJd2T9eYrK7xDpQExWFUioT6JKqK8UBTxgc_2biah3J3lN60ZE/exec" target="_blank">Открыть форму</a>
+      <p class="muted">Google предупредит «Приложение не проверено» — нажми «Дополнительно» → «Перейти». Если пишет
+        «Не удалось открыть файл» — открой форму в окне инкогнито и войди одним аккаунтом.</p>
+      <p>Около минуты — и на твоём Google Диске появится папка бара со всеми таблицами. Они твои.</p>
+    </div>
+
+    <div class="step">
+      <h2>Стань владельцем</h2>
+      <p>Форма покажет зелёную кнопку <b>«Стать владельцем»</b>. Нажми её и в Telegram — «Старт».
+        Так бот узнает, что владелец — ты.</p>
+      <p class="muted">Мы получим заявку и запустим бота — обычно в течение дня. Когда бот заработает, он ответит
+        «👑 Ты владелец бара».</p>
+    </div>
+
+    <div class="step">
+      <h2>Открой приложение и позови команду</h2>
+      <p>В чате с ботом — кнопка <b>«Приложение»</b> слева от поля ввода.</p>
+      <ul>
+        <li>Сотрудники пишут боту <code>/start</code> — тебе приходит заявка, ты одобряешь и выбираешь роль.</li>
+        <li>В таблицах на Диске — пример. Замени его своими данными (меню, график, техкарты), формат строк сохраняй.
+          В каждой таблице есть лист <b>«Как заполнять»</b>: что в каком листе и что значат цвета. Серые клетки считает
+          программа — их не трогай. Приложение подхватит изменения за несколько минут.</li>
+        <li>Название, ненужные разделы и роли — в приложении: <b>Ещё → Админ → Настройки бара</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note">
+    <h3>Что с данными</h3>
+    <p>Таблицы лежат на твоём Диске, и они твои. Нам открыт доступ к папке бара, чтобы бот и приложение могли
+      читать и записывать данные. Отключиться можно в любой момент: закрой доступ к папке и отзови токен
+      у @BotFather (<code>/revoke</code>).</p>
+  </div>
+</main>
+</body>
+</html>

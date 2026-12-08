@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Барная книга для заведений — бот и приложение для команды бара</title>
+<meta name="description" content="Telegram-бот и приложение для команды бара: график смен, часы, чаевые и зарплата, меню, техкарты, заготовки. Таблицы остаются на вашем Google Диске.">
+<!-- Главная сайта для заведений (домен ещё выбираем). Источник — bar-app/docs/sajt, выкладка: python tools/sajt.py. {{ПОЧТА}} заменить перед выкладкой. -->
+<style>
+  :root { --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #6b7280; --accent: #2f6fed; --line: #e6e8ec; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 22px 0; }
+  .logo { font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+  .logo span { color: var(--muted); font-weight: 500; }
+  .hero { padding: 40px 0 56px; max-width: 700px; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; }
+  .btn.main { background: var(--accent); color: #fff; }
+  .btn.alt { background: var(--card); color: var(--text); border: 1px solid var(--line); }
+  h2 { font-size: 26px; letter-spacing: -0.01em; margin: 0 0 18px; }
+  section { padding: 28px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border-radius: 16px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .card .ic { font-size: 26px; }
+  .card h3 { font-size: 17px; margin: 8px 0 6px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+  ol.steps { margin: 0; padding-left: 22px; } ol.steps li { margin: 8px 0; }
+  footer { border-top: 1px solid var(--line); margin-top: 36px; padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { margin-right: 18px; }
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div style="background:#fff4d6;color:#7a5200;text-align:center;font:600 14px/1.4 -apple-system,'Segoe UI',Roboto,sans-serif;padding:8px 12px">Тестовая версия сайта — тексты и контакты ещё не окончательные</div>
+<div class="wrap">
+  <header><div class="logo">Барная книга <span>· для заведений</span></div></header>
+
+  <div class="hero">
+    <h1>Бот и приложение для команды бара</h1>
+    <p class="lead">График смен, часы, чаевые и зарплата, меню и техкарты — в Telegram, у каждого сотрудника в телефоне.
+      Таблицы остаются на вашем Google Диске, владелец — вы.</p>
+    <div class="btns">
+      <a class="btn main" href="podklyuchit.html">Подключить бар</a>
+      <a class="btn alt" href="#kak">Как это работает</a>
+    </div>
+  </div>
+
+  <section>
+    <h2>Что внутри</h2>
+    <div class="grid">
+      <div class="card"><div class="ic">📅</div><h3>График смен</h3><p>Кто когда работает, ближайшая смена и состав на главной. Пожелания выходных — сообщением боту.</p></div>
+      <div class="card"><div class="ic">🕒</div><h3>Часы и зарплата</h3><p>Часы за смену в пару нажатий. Каждый видит только свои часы и деньги.</p></div>
+      <div class="card"><div class="ic">💵</div><h3>Чаевые</h3><p>Отчёт о чае в чате барменов сам попадает в таблицу, итоги недели считаются автоматически.</p></div>
+      <div class="card"><div class="ic">🍽</div><h3>Меню и аллергены</h3><p>Меню бара и кухни с составом и аллергенами — для команды и, если нужно, для гостей.</p></div>
+      <div class="card"><div class="ic">🧪</div><h3>Техкарты и заготовки</h3><p>Рецептуры под рукой и список того, что пора приготовить.</p></div>
+      <div class="card"><div class="ic">✅</div><h3>Тесты для сотрудников</h3><p>Вопросы по меню и составу собираются сами — новичок учится быстрее.</p></div>
+      <div class="card"><div class="ic">💻</div><h3>С компьютера</h3><p>То же приложение в браузере с большим экраном. Вход — подтверждением в боте.</p></div>
+      <div class="card"><div class="ic">🛠</div><h3>Под ваш бар</h3><p>Название, роли, разделы и тексты бота владелец меняет сам в приложении.</p></div>
+    </div>
+  </section>
+
+  <section id="kak">
+    <h2>Как это работает</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Подключение — минут десять</h3>
+        <ol class="steps">
+          <li>Создаёте своего бота в Telegram через @BotFather.</li>
+          <li>В форме «Подключить бар» входите своим Google и вписываете название бара и токен бота.</li>
+          <li>На вашем Диске появляется папка со всеми таблицами — оформленными и с листом «Как заполнять».</li>
+          <li>Мы запускаем бота, вы становитесь его владельцем и зовёте команду.</li>
+        </ol>
+        <p style="margin-top:12px"><a href="podklyuchit.html">Подробная инструкция →</a></p>
+      </div>
+      <div class="card">
+        <h3>Ваши данные — у вас</h3>
+        <p>Таблицы лежат на вашем Google Диске, и вы их владелец. Мы работаем с ними, только пока вы открываете доступ к папке, —
+          закрыть его можно в любой момент. В приложение попадают только те, кого пустил владелец.</p>
+        <p style="margin-top:12px"><a href="privacy.html">Политика конфиденциальности →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Стоимость</h2>
+    <div class="card">
+      <p style="color:var(--text)">Работает по подписке. Аккаунт организации оформляется в Барной книге.
+        Чтобы узнать цену или подключиться, напишите нам: <a href="mailto:{{ПОЧТА}}">{{ПОЧТА}}</a>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Условия использования</a><a href="mailto:{{ПОЧТА}}">{{ПОЧТА}}</a>
+    <div style="margin-top:10px">© Барная книга</div>
+  </footer>
+</div>
+</body>
+</html>
